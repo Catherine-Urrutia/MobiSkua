@@ -18,6 +18,9 @@ jobs:
           - os: windows-latest
             python: "3.9"
     runs-on: ${{ matrix.os }}
+    # macOS is optional: GitHub's macOS runners are often short of capacity and drop the job
+    # unrun, which should not mark the whole run as failed. Its result is still shown.
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
 
