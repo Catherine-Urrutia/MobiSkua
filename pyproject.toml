@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mobiskua"
+dynamic = ["version"]
+description = "Synteny figures of mobile genetic elements (phages, prophages, plasmids and other MGEs)"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Catherine Urrutia" }]
+license = { text = "MIT" }
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3",
+               "Operating System :: Microsoft :: Windows", "Operating System :: POSIX :: Linux",
+               "Operating System :: MacOS", "Topic :: Scientific/Engineering :: Bio-Informatics"]
+dependencies = ["biopython>=1.79", "matplotlib>=3.5", "pillow>=8"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mobiskua = "mobiskua.cli:main"
+
+# the window without a console (Windows); same as mobiskua without arguments
+[project.gui-scripts]
+mobiskua-gui = "mobiskua.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "mobiskua.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

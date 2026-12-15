@@ -1,0 +1,53 @@
+{
+  "genomes": [
+    {
+      "file": "lambda_NC_001416.gbk",
+      "record": null,
+      "name": "lambda",
+      "species": "",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": []
+    },
+    {
+      "file": "HK022_NC_002166.gbk",
+      "record": null,
+      "name": "HK022",
+      "species": "",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": []
+    },
+    {
+      "file": "HK97_NC_002167.gbk",
+      "record": null,
+      "name": "HK97",
+      "species": "",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": []
+    }
+  ],
+  "output": "lambdoid_example.png",
+  "colour_by": "auto",
+  "highlight": "integrase",
+  "highlight_amg": true,
+  "align": "integrase",
+  "compare": "tblastx",
+  "min_identity": 30,
+  "min_length": 60,
+  "evalue": 1e-05,
+  "labels": "highlighted",
+  "palette": "sakura",
+  "width_mm": 183,
+  "title": "",
+  "between_groups": false,
+  "flank_kb": null,
+  "host_genes": "grey"
+}

@@ -1,0 +1,80 @@
+{
+  "genomes": [
+    {
+      "file": "cmacginleyi_contigs.gbff",
+      "record": "NZ_JAACBZ010000011.1",
+      "name": "",
+      "species": "",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": [
+        {
+          "start": 62674,
+          "end": 108077,
+          "kind": "provirus",
+          "name": "phi-3",
+          "source": "table",
+          "label": "phi-3"
+        }
+      ]
+    },
+    {
+      "file": "cmacginleyi_contigs.gbff",
+      "record": "NZ_JAACBZ010000045.1",
+      "name": "",
+      "species": "",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": [
+        {
+          "start": 29090,
+          "end": 60265,
+          "kind": "provirus",
+          "name": "phi-40",
+          "source": "table",
+          "label": "phi-40"
+        }
+      ]
+    },
+    {
+      "file": "cmacginleyi_contigs.gbff",
+      "record": "NZ_JAACBZ010000054.1",
+      "name": "",
+      "species": "",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": [
+        {
+          "start": 7358,
+          "end": 29312,
+          "kind": "provirus",
+          "name": "phi-50",
+          "source": "table",
+          "label": "phi-50"
+        }
+      ]
+    }
+  ],
+  "output": "prophages_example.png",
+  "colour_by": "auto",
+  "highlight": "integrase",
+  "highlight_amg": true,
+  "align": "",
+  "compare": "tblastx",
+  "min_identity": 30,
+  "min_length": 60,
+  "evalue": 1e-05,
+  "labels": "highlighted",
+  "palette": "okabe-ito",
+  "width_mm": 183,
+  "title": "",
+  "between_groups": false,
+  "flank_kb": 5.0,
+  "host_genes": "grey"
+}

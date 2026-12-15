@@ -1,0 +1,93 @@
+# Builds MobiSkua-windows-x64.zip: the window as MobiSkua.exe, with BLAST+ and the examples, so it
+# runs on Windows without installing Python or BLAST+. It runs on GitHub's Windows machines,
+# free for public repositories.
+#
+# - Publishing a tag such as v0.1.0 attaches the zip to that GitHub release.
+# - "Run workflow" on the Actions tab builds it without a release (download it under Artifacts).
+name: windows-app
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BLAST_VERSION: "2.17.0"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install MobiSkua and PyInstaller
+        run: pip install . pyinstaller
+
+      - name: Build MobiSkua.exe
+        # Bio data: substitution matrices used by the tree module
+        run: >
+          pyinstaller --noconfirm --windowed --name MobiSkua
+          --hidden-import PIL._tkinter_finder --collect-data Bio
+          packaging/mobiskua_app.py
+
+      - name: Add BLAST+, examples and notes
+        shell: bash
+        run: |
+          V=$BLAST_VERSION
+          curl -sSfL -o blast.tgz "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/$V/ncbi-blast-$V+-x64-win64.tar.gz"
+          tar xzf blast.tgz
+          APP=dist/MobiSkua
+          mkdir -p $APP/blast
+          for p in tblastx blastn blastp makeblastdb; do cp ncbi-blast-$V+/bin/$p.exe* $APP/blast/; done
+          cp ncbi-blast-$V+/bin/*.dll $APP/blast/
+          cp ncbi-blast-$V+/LICENSE $APP/blast/BLAST_LICENSE.txt
+          # Visual C++ runtime next to BLAST, for computers that lack it
+          for d in vcruntime140.dll vcruntime140_1.dll msvcp140.dll; do
+            cp "/c/Windows/System32/$d" $APP/blast/ 2>/dev/null || true
+          done
+          cp -r examples $APP/examples
+          cp LICENSE $APP/LICENSE.txt
+          cp packaging/README_windows.txt $APP/README.txt
+
+      - name: Check the app on an example (BLAST+ from the bundle only)
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\Windows\System32;C:\Windows"
+          New-Item -ItemType Directory -Force check | Out-Null
+          $ex = "dist\MobiSkua\examples\genomes\lambdoid_phages"
+          $appArgs = @("$ex\lambda_NC_001416.gbk", "$ex\HK022_NC_002166.gbk", "$ex\HK97_NC_002167.gbk",
+                       "--tree", "genes", "-o", "check\fig.png", "--export")
+          $p = Start-Process -FilePath dist\MobiSkua\MobiSkua.exe -ArgumentList $appArgs -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "MobiSkua.exe exited with $($p.ExitCode)" }
+          foreach ($f in "fig.png", "fig_genes.tsv", "fig_families.tsv", "fig_blast.tsv", "fig_cds.faa") {
+            if (-not (Test-Path "check\$f")) { throw "missing $f" }
+          }
+          $hits = (Get-Content check\fig_blast.tsv).Count - 1
+          if ($hits -lt 1) { throw "no BLAST hits: the bundled BLAST+ did not run" }
+          Write-Host "OK: figure, tables and $hits BLAST hits"
+
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path dist\MobiSkua -DestinationPath MobiSkua-windows-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobiSkua-windows-x64
+          path: MobiSkua-windows-x64.zip
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "MobiSkua $TAG" --notes "Windows: download MobiSkua-windows-x64.zip, unzip it and open MobiSkua.exe."
+          gh release upload "$TAG" MobiSkua-windows-x64.zip --clobber

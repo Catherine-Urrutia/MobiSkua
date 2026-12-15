@@ -1,0 +1,168 @@
+{
+  "genomes": [
+    {
+      "file": "ecoli_CP4-6.gbk",
+      "record": null,
+      "name": "CP4-6",
+      "species": "Escherichia coli K-12",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": [
+        {
+          "start": 2899,
+          "end": 37206,
+          "kind": "provirus",
+          "name": "Ecoli_CP46|CP4-6",
+          "source": "GenBank",
+          "label": "CP4-6"
+        },
+        {
+          "start": 10207,
+          "end": 10541,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS911A",
+          "source": "GenBank",
+          "label": "IS911A"
+        },
+        {
+          "start": 10542,
+          "end": 11762,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS30A",
+          "source": "GenBank",
+          "label": "IS30A"
+        },
+        {
+          "start": 11763,
+          "end": 12191,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS911A-1",
+          "source": "GenBank",
+          "label": "IS911A-1"
+        },
+        {
+          "start": 13956,
+          "end": 15150,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS5A",
+          "source": "GenBank",
+          "label": "IS5A"
+        },
+        {
+          "start": 19164,
+          "end": 19931,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS1B",
+          "source": "GenBank",
+          "label": "IS1B"
+        },
+        {
+          "start": 19932,
+          "end": 20112,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS30B",
+          "source": "GenBank",
+          "label": "IS30B"
+        },
+        {
+          "start": 20115,
+          "end": 20426,
+          "kind": "IS",
+          "name": "Ecoli_CP46|ISX",
+          "source": "GenBank",
+          "label": "ISX"
+        },
+        {
+          "start": 30635,
+          "end": 31402,
+          "kind": "IS",
+          "name": "Ecoli_CP46|IS1C",
+          "source": "GenBank",
+          "label": "IS1C"
+        }
+      ]
+    },
+    {
+      "file": "ecoli_DLP12.gbk",
+      "record": null,
+      "name": "DLP12",
+      "species": "Escherichia coli K-12",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": [
+        {
+          "start": 2756,
+          "end": 24057,
+          "kind": "provirus",
+          "name": "Ecoli_DLP12|DLP12",
+          "source": "GenBank",
+          "label": "DLP12"
+        },
+        {
+          "start": 4778,
+          "end": 6035,
+          "kind": "IS",
+          "name": "Ecoli_DLP12|IS3C",
+          "source": "GenBank",
+          "label": "IS3C"
+        },
+        {
+          "start": 12592,
+          "end": 13786,
+          "kind": "IS",
+          "name": "Ecoli_DLP12|IS5B",
+          "source": "GenBank",
+          "label": "IS5B"
+        }
+      ]
+    },
+    {
+      "file": "ecoli_Qin.gbk",
+      "record": null,
+      "name": "Qin",
+      "species": "Escherichia coli K-12",
+      "group": "",
+      "reverse": false,
+      "start": null,
+      "end": null,
+      "elements": [
+        {
+          "start": 3278,
+          "end": 23746,
+          "kind": "provirus",
+          "name": "Ecoli_Qin|Qin",
+          "source": "GenBank",
+          "label": "Qin"
+        },
+        {
+          "start": 21844,
+          "end": 22549,
+          "kind": "IS",
+          "name": "Ecoli_Qin|IS2E",
+          "source": "GenBank",
+          "label": "IS2E"
+        }
+      ]
+    }
+  ],
+  "output": "ecoli_IS_example.png",
+  "colour_by": "auto",
+  "highlight": "transposase",
+  "highlight_amg": true,
+  "align": "",
+  "compare": "tblastx",
+  "min_identity": 30,
+  "min_length": 60,
+  "evalue": 1e-05,
+  "labels": "highlighted",
+  "palette": "slate",
+  "width_mm": 183,
+  "title": "",
+  "between_groups": false,
+  "flank_kb": null,
+  "host_genes": "grey"
+}

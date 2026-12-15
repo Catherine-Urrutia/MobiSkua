@@ -1,0 +1,50 @@
+# The test suite on Linux, Windows and macOS, with BLAST+ installed, on every push and pull request.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12"]
+        include:
+          - os: ubuntu-latest
+            python: "3.9"
+          - os: windows-latest
+            python: "3.9"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: BLAST+ (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ncbi-blast+
+
+      - name: BLAST+ (macOS)
+        if: runner.os == 'macOS'
+        run: brew install blast
+
+      - name: BLAST+ (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          V=2.17.0
+          curl -sSfL -o blast.tgz "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/$V/ncbi-blast-$V+-x64-win64.tar.gz"
+          tar xzf blast.tgz
+          cygpath -w "$PWD/ncbi-blast-$V+/bin" >> "$GITHUB_PATH"
+
+      - name: Install
+        run: pip install -e ".[test]"
+
+      - name: Tests
+        run: pytest -v

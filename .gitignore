@@ -1,0 +1,14 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.Rhistory
+.RData
+.Rproj.user/
+*.pyc
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
