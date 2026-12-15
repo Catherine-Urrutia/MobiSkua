@@ -1,6 +1,6 @@
 # MobiSkua
 
-<img src="logo2.jpeg" alt="MobiSkua" width="180">
+<img src="logo.jpeg" alt="MobiSkua" width="180">
 
 Synteny figures of mobile genetic elements (MGEs).
 
@@ -291,7 +291,7 @@ an example and attaches it to the release (`.github/workflows/windows-app.yml`).
 
 MobiSkua is written by Catherine Urrutia. The logo is by **Miguel Urrutia**
 (<sigilgrafico@gmail.com>, [portfolio](https://www.behance.net/gallery/260020053/Portafolio)), who
-designed the wordmark and the skua mark; `logo.jpeg` is the purple version and `logo2.jpeg` the
+designed the wordmark and the skua mark; `logo.jpeg`, the purple version, is the official logo and `logo2.jpeg` the
 black one.
 
 ## License
