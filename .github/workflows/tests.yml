@@ -1,4 +1,5 @@
-# The test suite on Linux, Windows and macOS, with BLAST+ installed, on every push and pull request.
+# The test suite with BLAST+ installed: on Linux and Windows on every push and pull request, and
+# also on macOS when run by hand (Actions > tests > Run workflow).
 name: tests
 
 on:
@@ -11,15 +12,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS only when run by hand: GitHub's macOS runners are often short of capacity and drop
+        # the job unrun, which fails the whole run (continue-on-error cannot help a job that never
+        # started) and sends a failure email on every push.
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch'
+              && '["ubuntu-latest", "windows-latest", "macos-latest"]'
+              || '["ubuntu-latest", "windows-latest"]') }}
         python: ["3.12"]
         include:
           # Python 3.9 is no longer offered on ubuntu-latest; it is still tested on Windows.
           - os: windows-latest
             python: "3.9"
     runs-on: ${{ matrix.os }}
-    # macOS is optional: GitHub's macOS runners are often short of capacity and drop the job
-    # unrun, which should not mark the whole run as failed. Its result is still shown.
+    # When it does run, a failing macOS job does not mark the run as failed.
     continue-on-error: ${{ matrix.os == 'macos-latest' }}
     steps:
       - uses: actions/checkout@v4
