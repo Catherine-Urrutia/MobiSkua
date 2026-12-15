@@ -1,5 +1,7 @@
 # MobiSkua
 
+<img src="logo2.jpeg" alt="MobiSkua" width="180">
+
 Synteny figures of mobile genetic elements (MGEs).
 
 MobiSkua draws genomes as rows of gene arrows coloured by functional category (PHROG for phages),
@@ -285,6 +287,12 @@ GitHub Actions runs the tests on Linux, Windows and macOS (`.github/workflows/te
 Pushing a version tag (`git tag v0.1.0 && git push --tags`) builds the Windows app, checks it on
 an example and attaches it to the release (`.github/workflows/windows-app.yml`).
 
+## Credits
+
+MobiSkua is written by Catherine Urrutia. The logo is by **Miguel Urrutia**, who designed the
+wordmark and the skua mark; `logo.jpeg` is the purple version and `logo2.jpeg` the black one.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The code is MIT; see [LICENSE](LICENSE). The logo is not covered by that licence: it belongs to its
+author and is not to be reused or modified without his permission.
