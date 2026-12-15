@@ -44,9 +44,11 @@ def project_path(figure_path):
 
 
 def relative(path, base):
-    """path relative to base, or absolute when that is impossible (another drive on Windows)."""
+    """path relative to base, or absolute when that is impossible (another drive on Windows).
+
+    Relative paths are written with "/" so a project saved on Windows opens on Linux and macOS."""
     try:
-        return os.path.relpath(os.path.abspath(path), base)
+        return os.path.relpath(os.path.abspath(path), base).replace(os.sep, "/")
     except ValueError:
         return os.path.abspath(path)
 
@@ -75,9 +77,9 @@ def load_project(path):
                       for g in cfg["genomes"]]
     for g in cfg["genomes"]:
         if not os.path.isabs(g["file"]):
-            g["file"] = os.path.normpath(os.path.join(base, g["file"]))
+            g["file"] = os.path.normpath(os.path.join(base, g["file"].replace("\\", "/")))
     if cfg["tree"] and cfg["tree"] not in TREE_KEYWORDS and not os.path.isabs(cfg["tree"]):
-        cfg["tree"] = os.path.normpath(os.path.join(base, cfg["tree"]))
+        cfg["tree"] = os.path.normpath(os.path.join(base, cfg["tree"].replace("\\", "/")))
     if not os.path.isabs(cfg["output"]):
         cfg["output"] = os.path.normpath(os.path.join(base, cfg["output"]))
     return cfg

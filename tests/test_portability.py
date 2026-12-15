@@ -50,3 +50,13 @@ def test_blast_runs_in_a_folder_with_spaces(monkeypatch, tmp_path, phage_gbk):
     row = load_genome(config.new_genome(phage_gbk))
     hits = homology.compare(row, row, dict(config.DEFAULTS, compare="blastn"))
     assert hits and max(h.identity for h in hits) == 100
+
+
+def test_project_saved_on_windows_opens_anywhere(tmp_path, phage_gbk):
+    out = tmp_path / "out"
+    out.mkdir()
+    cfg = dict(config.DEFAULTS, genomes=[config.new_genome(phage_gbk)])
+    path = config.save_project(cfg, str(out / "fig.svg"))
+    text = open(path, encoding="utf-8").read().replace('"../', '"..\\\\')
+    open(path, "w", encoding="utf-8").write(text)
+    assert config.load_project(path)["genomes"][0]["file"] == phage_gbk
