@@ -290,8 +290,9 @@ an example and attaches it to the release (`.github/workflows/windows-app.yml`).
 ## Credits
 
 MobiSkua is written by Catherine Urrutia. The logo is by **Miguel Urrutia**
-(<sigilgrafico@gmail.com>), who designed the wordmark and the skua mark; `logo.jpeg` is the purple
-version and `logo2.jpeg` the black one.
+(<sigilgrafico@gmail.com>, [portfolio](https://www.behance.net/gallery/260020053/Portafolio)), who
+designed the wordmark and the skua mark; `logo.jpeg` is the purple version and `logo2.jpeg` the
+black one.
 
 ## License
 
