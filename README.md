@@ -283,7 +283,8 @@ pip install -e ".[test]"
 pytest
 ```
 
-GitHub Actions runs the tests on Linux, Windows and macOS (`.github/workflows/tests.yml`).
+GitHub Actions runs the tests on Linux and Windows on every push (`.github/workflows/tests.yml`),
+and also on macOS when the workflow is run by hand (**Actions > tests > Run workflow**).
 Pushing a version tag (`git tag v0.1.0 && git push --tags`) builds the Windows app, checks it on
 an example and attaches it to the release (`.github/workflows/windows-app.yml`).
 

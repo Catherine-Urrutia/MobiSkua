@@ -40,7 +40,7 @@ real example of the output, since formats often differ from their documentation.
 5. Update the README if you change options or behaviour, and add a line to the `Unreleased`
    section of [CHANGELOG.md](CHANGELOG.md).
 6. Open a pull request describing what the change does and why. GitHub Actions runs the tests on
-   Linux, Windows and macOS.
+   Linux and Windows.
 
 Please keep the code compatible with Python 3.9 and with the command line and the window alike:
 an option added to one should, where it makes sense, also be offered in the other, and saved in
