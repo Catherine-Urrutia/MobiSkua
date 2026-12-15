@@ -14,8 +14,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.12"]
         include:
-          - os: ubuntu-latest
-            python: "3.9"
+          # Python 3.9 is no longer offered on ubuntu-latest; it is still tested on Windows.
           - os: windows-latest
             python: "3.9"
     runs-on: ${{ matrix.os }}
