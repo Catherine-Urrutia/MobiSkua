@@ -290,8 +290,15 @@ an example and attaches it to the release (`.github/workflows/windows-app.yml`).
 
 ## Citation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25815762.svg)](https://doi.org/10.5281/zenodo.25815762)
+
 If you use MobiSkua, please cite it with the details in [CITATION.cff](CITATION.cff) (on GitHub, the
-**Cite this repository** button).
+**Cite this repository** button):
+
+> Urrutia, C. (2026). *MobiSkua: synteny figures of mobile genetic elements*. Zenodo.
+> <https://doi.org/10.5281/zenodo.25815762>
+
+This DOI always leads to the latest version; each version also has its own DOI on Zenodo.
 
 ## Credits
 
