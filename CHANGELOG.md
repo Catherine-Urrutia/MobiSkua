@@ -6,7 +6,9 @@ All notable changes to MobiSkua are listed here. The format follows
 
 ## [Unreleased]
 
-First public version (0.1.0.dev0).
+## [0.1.0] - 2026-12-30
+
+First public version.
 
 ### Added
 
@@ -34,4 +36,5 @@ First public version (0.1.0.dev0).
 - A window for interactive use and a command line for reproducible figures.
 - Example datasets with step-by-step exercises, and tests run on Linux, Windows and macOS.
 
-[Unreleased]: https://github.com/Catherine-Urrutia/MobiSkua/commits/main
+[Unreleased]: https://github.com/Catherine-Urrutia/MobiSkua/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Catherine-Urrutia/MobiSkua/releases/tag/v0.1.0

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use MobiSkua, please cite it as below."
+type: software
+title: "MobiSkua: synteny figures of mobile genetic elements"
+abstract: >-
+  MobiSkua draws publication-ready synteny figures of mobile genetic elements
+  (phages, prophages, plasmids and others) from GenBank files, with homology bands
+  computed with BLAST+ and element coordinates read from common detectors.
+authors:
+  - family-names: Urrutia
+    given-names: Catherine
+    orcid: "https://orcid.org/0000-0002-0206-5209"
+    affiliation: "Programa de Doctorado en Ciencias Mención Biología Celular y Molecular Aplicada, Universidad de La Frontera, Temuco 4811230, Chile"
+version: 0.1.0
+date-released: "2026-12-30"
+license: MIT
+repository-code: "https://github.com/Catherine-Urrutia/MobiSkua"
+keywords:
+  - bioinformatics
+  - mobile genetic elements
+  - bacteriophages
+  - prophages
+  - plasmids
+  - comparative genomics
+  - synteny

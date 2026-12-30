@@ -11,10 +11,10 @@ tags:
   - synteny
 authors:
   - name: Catherine Urrutia
-    orcid: 0000-0000-0000-0000  # TODO: your ORCID
+    orcid: 0000-0002-0206-5209
     affiliation: 1
 affiliations:
-  - name: TODO institution, city, country
+  - name: Programa de Doctorado en Ciencias Mención Biología Celular y Molecular Aplicada, Universidad de La Frontera, Temuco 4811230, Chile
     index: 1
 date: 15 December 2026  # TODO: date of submission
 bibliography: paper.bib

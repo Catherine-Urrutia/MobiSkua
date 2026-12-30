@@ -9,7 +9,7 @@ joins neighbouring rows with tblastx or blastn homology bands, and highlights ge
 as auxiliary metabolic genes (AMGs). It has a window for interactive use and a command line for
 reproducible figures. Every saved figure keeps its options in a `.mobiskua.json` project file.
 
-> **Status:** early development (0.1.0.dev0). It reads GenBank files and element coordinates
+> **Status:** early development (0.1.0). It reads GenBank files and element coordinates
 > from geNomad, CheckV, ISEScan, IntegronFinder, MOB-suite and GenBank annotations, and finds known
 > elements itself with blastn. The rest of the roadmap is not implemented yet.
 
@@ -287,6 +287,11 @@ GitHub Actions runs the tests on Linux and Windows on every push (`.github/workf
 and also on macOS when the workflow is run by hand (**Actions > tests > Run workflow**).
 Pushing a version tag (`git tag v0.1.0 && git push --tags`) builds the Windows app, checks it on
 an example and attaches it to the release (`.github/workflows/windows-app.yml`).
+
+## Citation
+
+If you use MobiSkua, please cite it with the details in [CITATION.cff](CITATION.cff) (on GitHub, the
+**Cite this repository** button).
 
 ## Credits
 
