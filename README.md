@@ -1,6 +1,6 @@
 # MobiSkua
 
-<img src="logo3.jpg" alt="MobiSkua" width="180">
+<img src="https://raw.githubusercontent.com/Catherine-Urrutia/MobiSkua/main/logo3.jpg" alt="MobiSkua" width="180">
 
 Synteny figures of mobile genetic elements (MGEs).
 
@@ -17,7 +17,7 @@ reproducible figures. Every saved figure keeps its options in a `.mobiskua.json`
 
 ### Windows: ready-to-run app
 
-Download `MobiSkua-windows-x64.zip` from the [Releases](../../releases) page, unzip it and open
+Download `MobiSkua-windows-x64.zip` from the [Releases](https://github.com/Catherine-Urrutia/MobiSkua/releases) page, unzip it and open
 `MobiSkua.exe`. It includes BLAST+ and the examples, so nothing else is needed. The app is not
 signed, so the first time Windows may say "Windows protected your PC": click **More info** and then
 **Run anyway**.
@@ -25,7 +25,7 @@ signed, so the first time Windows may say "Windows protected your PC": click **M
 ### With Python (Windows, Linux, macOS)
 
 ```bash
-pip install .            # from a clone of this repository
+pip install mobiskua     # or, from a clone of this repository: pip install .
 mobiskua --version
 mobiskua-gui             # the window (on Windows, without a console)
 ```
@@ -46,7 +46,7 @@ Without BLAST+ MobiSkua still draws, but without homology bands, and it warns yo
 
 ## Usage
 
-New to MobiSkua? [`examples/`](examples/README.md) has three small public datasets with
+New to MobiSkua? [`examples/`](https://github.com/Catherine-Urrutia/MobiSkua/blob/main/examples/README.md) has three small public datasets with
 step-by-step exercises for the window and the command line.
 
 Open the window:
@@ -286,13 +286,14 @@ pytest
 GitHub Actions runs the tests on Linux and Windows on every push (`.github/workflows/tests.yml`),
 and also on macOS when the workflow is run by hand (**Actions > tests > Run workflow**).
 Pushing a version tag (`git tag v0.1.0 && git push --tags`) builds the Windows app, checks it on
-an example and attaches it to the release (`.github/workflows/windows-app.yml`).
+an example and attaches it to the release (`.github/workflows/windows-app.yml`). Publishing a GitHub
+release uploads the package to PyPI (`.github/workflows/pypi.yml`).
 
 ## Citation
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25815762.svg)](https://doi.org/10.5281/zenodo.25815762)
 
-If you use MobiSkua, please cite it with the details in [CITATION.cff](CITATION.cff) (on GitHub, the
+If you use MobiSkua, please cite it with the details in [CITATION.cff](https://github.com/Catherine-Urrutia/MobiSkua/blob/main/CITATION.cff) (on GitHub, the
 **Cite this repository** button):
 
 > Urrutia, C. (2026). *MobiSkua: synteny figures of mobile genetic elements*. Zenodo.
@@ -308,5 +309,5 @@ designed the wordmark and the skua mark (`logo3.jpg`).
 
 ## License
 
-The code is MIT; see [LICENSE](LICENSE). The logo is not covered by that licence: it belongs to its
+The code is MIT; see [LICENSE](https://github.com/Catherine-Urrutia/MobiSkua/blob/main/LICENSE). The logo is not covered by that licence: it belongs to its
 author and is not to be reused or modified without his permission.

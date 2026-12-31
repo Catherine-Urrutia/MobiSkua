@@ -15,6 +15,13 @@ classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :
                "Operating System :: MacOS", "Topic :: Scientific/Engineering :: Bio-Informatics"]
 dependencies = ["biopython>=1.79", "matplotlib>=3.5", "pillow>=8"]
 
+[project.urls]
+Homepage = "https://github.com/Catherine-Urrutia/MobiSkua"
+Documentation = "https://github.com/Catherine-Urrutia/MobiSkua#readme"
+Issues = "https://github.com/Catherine-Urrutia/MobiSkua/issues"
+Changelog = "https://github.com/Catherine-Urrutia/MobiSkua/blob/main/CHANGELOG.md"
+DOI = "https://doi.org/10.5281/zenodo.25815762"
+
 [project.optional-dependencies]
 test = ["pytest>=7"]
 
